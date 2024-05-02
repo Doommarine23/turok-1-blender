@@ -12,6 +12,7 @@
 import bpy
 import os
 from . import kex_utils
+from . import version_check
 from bpy_extras.io_utils import ImportHelper
 
 T1MaterialAlphaFuncs = [
@@ -208,7 +209,20 @@ class TUROK_OT_material_quicktex_import(bpy.types.Operator):
         moNode.location = [300, 300]
         bsdf = mat.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
         bsdf.location = [10, 300]
-        bsdf.inputs['Specular'].default_value = 0.0
+
+        if version_check.ver_2_8_0:
+            bsdf.inputs['Specular'].default_value = 0.0
+        elif version_check.ver_3_0_0:
+            bsdf.inputs['Specular'].default_value = 0.0
+        elif version_check.ver_3_5_0:
+            bsdf.inputs['Specular'].default_value = 0.0
+        elif version_check.ver_4_0_0:
+            bsdf.inputs['Specular IOR Level'].default_value = 0.0
+        elif version_check.ver_4_1_0:
+            bsdf.inputs['Specular IOR Level'].default_value = 0.0
+        else:
+            bsdf.inputs['Specular'].default_value = 0.0
+
         mat.node_tree.links.new(moNode.inputs['Surface'], bsdf.outputs['BSDF'])
         texShaderNode = mat.node_tree.nodes.new('ShaderNodeTexImage')
         texShaderNode.label = imageFileName

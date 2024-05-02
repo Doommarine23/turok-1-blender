@@ -19,6 +19,7 @@ from mathutils import Quaternion
 from bpy_extras.image_utils import load_image
 from . import kex_utils
 from . import turok_material_panel
+from . import version_check
 from bpy_extras.wm_utils.progress_report import (
     ProgressReport,
     ProgressReportSubstep,
@@ -158,9 +159,34 @@ def create_mesh_object(rootObj, object, nodeID, objectID, fileNameNoExt, useMapM
         mesh.update(calc_edges=True)
 
         #set custom normals
-        mesh.use_auto_smooth = True
+        if version_check.ver_2_8_0:
+            mesh.use_auto_smooth = True
+        elif version_check.ver_3_0_0:
+            mesh.use_auto_smooth = True
+        elif version_check.ver_3_5_0:
+            mesh.use_auto_smooth = True
+        elif version_check.ver_4_0_0:
+            mesh.use_auto_smooth = True
+        elif version_check.ver_4_1_0:
+            pass
+        else:
+            mesh.use_auto_smooth = True
+
         mesh.normals_split_custom_set_from_vertices(object["normals"])
-        mesh.calc_normals_split()
+
+        if version_check.ver_2_8_0:
+            mesh.calc_normals_split()
+        elif version_check.ver_3_0_0:
+            mesh.calc_normals_split()
+        elif version_check.ver_3_5_0:
+            mesh.calc_normals_split()
+        elif version_check.ver_4_0_0:
+            mesh.calc_normals_split()
+        elif version_check.ver_4_1_0:
+            pass
+        else:
+            mesh.calc_normals_split()
+
         # for vert in mesh.vertices:
         #     vert.normal = object["normals"][vert.index]
         # for loop in mesh.loops:

@@ -23,11 +23,26 @@ from gpu_extras.batch import batch_for_shader
 from mathutils import Vector
 from . import kex_utils
 from . import turok_object_panel
+from . import version_check
 
 # imageShader = gpu.shader.from_builtin('2D_IMAGE')
 # drawImages = []
 
-eventLinesShader = gpu.shader.from_builtin('3D_UNIFORM_COLOR')
+if version_check.ver_2_8_0:
+    eventLinesShader = gpu.shader.from_builtin('3D_UNIFORM_COLOR')
+elif version_check.ver_3_0_0:
+    eventLinesShader = gpu.shader.from_builtin('3D_UNIFORM_COLOR')
+elif version_check.ver_3_5_0:
+    eventLinesShader = gpu.shader.from_builtin('3D_UNIFORM_COLOR')
+elif version_check.ver_4_0_0:
+    eventLinesShader = gpu.shader.from_builtin('UNIFORM_COLOR')
+elif version_check.ver_4_1_0:
+    eventLinesShader = gpu.shader.from_builtin('UNIFORM_COLOR')
+else:
+    print("Not supported by Blender versions below 2.81.16.")
+
+
+
 eventLinesBatch = None
 targetLinesBatch = None
 targetLines2Batch = None
@@ -660,7 +675,21 @@ def draw_2d(self, context):
     blf.shadow(font_id, 0, 0.0, 0.0, 0.0, 1.0)
     blf.shadow_offset(font_id, 1, -1)
     blf.color(font_id, 1.0, 0.0, 1.0, 1.0)
-    blf.size(font_id, 18, 72)
+
+    if version_check.ver_2_8_0:
+        blf.size(font_id, 18, 72)
+    elif version_check.ver_3_0_0:
+        blf.size(font_id, 18, 72)
+    elif version_check.ver_3_5_0:
+        blf.size(font_id, 18, 72)
+    elif version_check.ver_4_0_0:
+        blf.size(font_id, 18)
+    elif version_check.ver_4_1_0:
+        blf.size(font_id, 18)
+    else:
+        print("Not supported by Blender versions below 2.81.16.")
+
+
     for msg in eventLinesText:
         pos = bpy_extras.view3d_utils.location_3d_to_region_2d(region, kex_utils.cachedRegion3D, msg[0])
         if pos is None:

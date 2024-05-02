@@ -18,7 +18,7 @@ bl_info = {
     "description": "Import and export models, animations, and maps",
     "author": "BehemothProgrammer",
     "version": (1, 3, 1),
-    "blender": (3, 3, 0),
+    "blender": (2, 81, 16),
     "location": "File > Import-Export",
     "doc_url": "https://behemothprogrammer.github.io/TurokBlender/doc.html",
     "support": "COMMUNITY",

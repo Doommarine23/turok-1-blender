@@ -25,6 +25,7 @@ from mathutils import Quaternion
 from bpy_extras.image_utils import load_image
 from . import turok_material_panel
 from . import turok_object_panel
+from . import version_check
 
 mat_color_red = "_color_red_t1_" #for map actors with no model
 mat_color_green = "_color_green_t1_" #for map staticmeshes with no model
@@ -922,18 +923,59 @@ def try_create_color_mats():
 
             bsdf = mat.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
             bsdf.location = [10, 300]
-            bsdf.inputs['Specular'].default_value = 0.0
+
+            if version_check.ver_2_8_0:
+                bsdf.inputs['Specular'].default_value = 0.0
+            elif version_check.ver_3_0_0:
+                bsdf.inputs['Specular'].default_value = 0.0
+            elif version_check.ver_3_5_0:
+                bsdf.inputs['Specular'].default_value = 0.0
+            elif version_check.ver_4_0_0:
+                bsdf.inputs['Specular IOR Level'].default_value = 0.0
+            elif version_check.ver_4_1_0:
+                bsdf.inputs['Specular IOR Level'].default_value = 0.0
+            else:
+                bsdf.inputs['Specular'].default_value = 0.0
+
             bsdf.inputs['Base Color'].default_value = (0.0, 0.0, 0.0, 1.0)
             if sectorMatInfo[0] == mat_sector_error:
                 bsdf.inputs['Alpha'].default_value = clamp(sectorMatInfo[1][3], 0.0, 1.0)
-                bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+
+                if version_check.ver_2_8_0:
+                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+                elif version_check.ver_3_0_0:
+                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+                elif version_check.ver_3_5_0:
+                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+                elif version_check.ver_4_0_0:
+                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
+                elif version_check.ver_4_1_0:
+                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
+                else:
+                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+
                 node_mixrgb = mat.node_tree.nodes.new("ShaderNodeMixRGB")
                 node_mixrgb.location = [-190, 300]
                 node_mixrgb.blend_type = "MIX"
                 node_mixrgb.use_clamp = True
                 node_mixrgb.inputs[1].default_value = (0.0, 0.0, 0.0, 1.0)
                 node_mixrgb.inputs[2].default_value = (1.0, 0.0, 0.0, 1.0)
-                mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
+
+                if version_check.ver_2_8_0:
+                    mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
+                elif version_check.ver_3_0_0:
+                    mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
+                elif version_check.ver_3_5_0:
+                    mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
+                elif version_check.ver_4_0_0:
+                    mat.node_tree.links.new(bsdf.inputs['Emission Color'], node_mixrgb.outputs['Color'])
+                elif version_check.ver_4_1_0:
+                    mat.node_tree.links.new(bsdf.inputs['Emission Color'], node_mixrgb.outputs['Color'])
+                else:
+                    mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
+
+
+
                 node_wire = mat.node_tree.nodes.new("ShaderNodeWireframe")
                 node_wire.location = [-390, 300]
                 node_wire.use_pixel_size = False
@@ -941,7 +983,19 @@ def try_create_color_mats():
                 mat.node_tree.links.new(node_mixrgb.inputs['Fac'], node_wire.outputs['Fac'])
             else:
                 bsdf.inputs['Alpha'].default_value = clamp(sectorMatInfo[1][3] + addon_prefs.sectorAlpha, 0.0, 1.0)
-                bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+
+                if version_check.ver_2_8_0:
+                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+                elif version_check.ver_3_0_0:
+                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+                elif version_check.ver_3_5_0:
+                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+                elif version_check.ver_4_0_0:
+                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
+                elif version_check.ver_4_1_0:
+                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
+                else:
+                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
             #end if
             
             mat.node_tree.links.new(moNode.inputs['Surface'], bsdf.outputs['BSDF'])
@@ -2425,7 +2479,19 @@ def kmat_to_material(kMatInfo, material):
 
     bsdf = kMatInfo.bMat.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.location = [10, 300]
-    bsdf.inputs['Specular'].default_value = 0.0
+
+    if version_check.ver_2_8_0:
+        bsdf.inputs['Specular'].default_value = 0.0
+    elif version_check.ver_3_0_0:
+        bsdf.inputs['Specular'].default_value = 0.0
+    elif version_check.ver_3_5_0:
+        bsdf.inputs['Specular'].default_value = 0.0
+    elif version_check.ver_4_0_0:
+        bsdf.inputs['Specular IOR Level'].default_value = 0.0
+    elif version_check.ver_4_1_0:
+        bsdf.inputs['Specular IOR Level'].default_value = 0.0
+    else:
+        bsdf.inputs['Specular'].default_value = 0.0
     
     kMatInfo.bMat.node_tree.links.new(moNode.inputs['Surface'], bsdf.outputs['BSDF'])
 

@@ -21,6 +21,7 @@ from . import turok_map
 from . import turok_import_model
 from . import turok_import_anim
 from . import turok_object_panel
+from . import version_check
 from bpy_extras.wm_utils.progress_report import (
     ProgressReport,
     ProgressReportSubstep,
@@ -38,12 +39,24 @@ def create_sectors_obj(map):
         tris = [None] * len(map.collisionSectors)
         for i, s in enumerate(map.collisionSectors):
             tris[i] = (s.indices[0], s.indices[1], s.indices[2])
-            
+
         mesh.from_pydata(verts, [], tris)
         mesh.validate(clean_customdata=False)
         mesh.update(calc_edges=True)
-        mesh.calc_normals()
-        
+
+        if version_check.ver_2_8_0:
+            mesh.calc_normals()
+        elif version_check.ver_3_0_0:
+            mesh.calc_normals()
+        elif version_check.ver_3_5_0:
+            mesh.calc_normals()
+        elif version_check.ver_4_0_0:
+            pass
+        elif version_check.ver_4_1_0:
+            pass
+        else:
+            mesh.calc_normals()
+
     #end if
     obj = kex_utils.create_turok_object("Sectors", mesh, "MAP SECTORS", "XYZ")
     #obj.show_in_front = True
@@ -173,7 +186,6 @@ def recreate_sector_ceiling_edit_mesh(sectorObj):
     sectorBM.free()
 
     ceilingObj = next((x for x in sectorObj.children if x.type == "MESH" and x.t1.objType == "MAP CEILING SECTORS"), None)
-        
     if ceilingObj is None:
         return
     
