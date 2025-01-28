@@ -1747,7 +1747,7 @@ def turok_draw_action_panel(self, context, action, showCollapse):
         if arg1Text != "":
             row.label(text=arg1Text)
         if kex_utils.is_arg_sound(item.event, 0):
-            row.operator(TUROK_OT_play_sound_id.bl_idname, icon='PLAY', text="").soundID = item.arg1
+            row.operator(TUROK_OT_play_sound_id.bl_idname, icon='PLAY', text="").soundID = int(item.arg1) #Blender 4.0 expects an int. May as well just convert it for all versions.
             row.operator(TUROK_OT_stop_all_sounds.bl_idname, icon='PAUSE', text="")
             row.separator()
             row.operator(TUROK_OT_anim_action_arg_sound_list.bl_idname, icon='COLLAPSEMENU', text="").argIndex = 0
