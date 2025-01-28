@@ -589,7 +589,7 @@ class TUROK_OT_key_frame_set_cur_frame(bpy.types.Operator):
     def execute(self, context):
         tAction = context.object.animation_data.action.t1
         kfa = tAction.keyFrames[tAction.keyFramesIndex]
-        kfa.frame = bpy.context.scene.frame_current / 4
+        kfa.frame = int(bpy.context.scene.frame_current / 4) #Blender 4.0 expects an int. May as well just convert it for all versions.
         
         return {'FINISHED'}
        
