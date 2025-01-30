@@ -3373,6 +3373,10 @@ class AudioSound:
     # -----------------------------------------------------------------------------
     # 
     def play_sound(self):
+        #If there is a null sound, just exit gracefully.
+        if self.soundObj is None:
+            print("The soundObj is null. This is likely a missing WAVE audio file. Check your ksnd Shader for typos and ensure your WAVE files are inside sounds/waves")
+            return
         self.handle = aud.Device().play(self.soundObj)
         try:
             self.handle.volume = self.volumeTarget
