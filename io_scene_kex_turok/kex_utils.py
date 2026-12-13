@@ -27,6 +27,9 @@ from . import turok_material_panel
 from . import turok_object_panel
 from . import version_check
 
+if not version_check.COMPAT_FCURVES:
+    from bpy_extras import anim_utils
+
 mat_color_red = "_color_red_t1_" #for map actors with no model
 mat_color_green = "_color_green_t1_" #for map staticmeshes with no model
 
@@ -924,35 +927,19 @@ def try_create_color_mats():
             bsdf = mat.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
             bsdf.location = [10, 300]
 
-            if version_check.ver_2_8_0:
+            if version_check.COMPAT_SPECULAR:
                 bsdf.inputs['Specular'].default_value = 0.0
-            elif version_check.ver_3_0_0:
-                bsdf.inputs['Specular'].default_value = 0.0
-            elif version_check.ver_3_5_0:
-                bsdf.inputs['Specular'].default_value = 0.0
-            elif version_check.ver_4_0_0:
-                bsdf.inputs['Specular IOR Level'].default_value = 0.0
-            elif version_check.ver_4_1_0:
-                bsdf.inputs['Specular IOR Level'].default_value = 0.0
             else:
-                bsdf.inputs['Specular'].default_value = 0.0
+                bsdf.inputs['Specular IOR Level'].default_value = 0.0
 
             bsdf.inputs['Base Color'].default_value = (0.0, 0.0, 0.0, 1.0)
             if sectorMatInfo[0] == mat_sector_error:
                 bsdf.inputs['Alpha'].default_value = clamp(sectorMatInfo[1][3], 0.0, 1.0)
 
-                if version_check.ver_2_8_0:
+                if version_check.COMPAT_EMISSION:
                     bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
-                elif version_check.ver_3_0_0:
-                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
-                elif version_check.ver_3_5_0:
-                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
-                elif version_check.ver_4_0_0:
-                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
-                elif version_check.ver_4_1_0:
-                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
                 else:
-                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
 
                 node_mixrgb = mat.node_tree.nodes.new("ShaderNodeMixRGB")
                 node_mixrgb.location = [-190, 300]
@@ -961,19 +948,10 @@ def try_create_color_mats():
                 node_mixrgb.inputs[1].default_value = (0.0, 0.0, 0.0, 1.0)
                 node_mixrgb.inputs[2].default_value = (1.0, 0.0, 0.0, 1.0)
 
-                if version_check.ver_2_8_0:
+                if version_check.COMPAT_EMISSION:
                     mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
-                elif version_check.ver_3_0_0:
-                    mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
-                elif version_check.ver_3_5_0:
-                    mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
-                elif version_check.ver_4_0_0:
-                    mat.node_tree.links.new(bsdf.inputs['Emission Color'], node_mixrgb.outputs['Color'])
-                elif version_check.ver_4_1_0:
-                    mat.node_tree.links.new(bsdf.inputs['Emission Color'], node_mixrgb.outputs['Color'])
                 else:
-                    mat.node_tree.links.new(bsdf.inputs['Emission'], node_mixrgb.outputs['Color'])
-
+                    mat.node_tree.links.new(bsdf.inputs['Emission Color'], node_mixrgb.outputs['Color'])
 
 
                 node_wire = mat.node_tree.nodes.new("ShaderNodeWireframe")
@@ -984,18 +962,11 @@ def try_create_color_mats():
             else:
                 bsdf.inputs['Alpha'].default_value = clamp(sectorMatInfo[1][3] + addon_prefs.sectorAlpha, 0.0, 1.0)
 
-                if version_check.ver_2_8_0:
+                if version_check.COMPAT_EMISSION:
                     bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
-                elif version_check.ver_3_0_0:
-                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
-                elif version_check.ver_3_5_0:
-                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
-                elif version_check.ver_4_0_0:
-                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
-                elif version_check.ver_4_1_0:
-                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
                 else:
-                    bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
+                    bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
+
             #end if
             
             mat.node_tree.links.new(moNode.inputs['Surface'], bsdf.outputs['BSDF'])
@@ -2480,18 +2451,10 @@ def kmat_to_material(kMatInfo, material):
     bsdf = kMatInfo.bMat.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.location = [10, 300]
 
-    if version_check.ver_2_8_0:
+    if version_check.COMPAT_SPECULAR:
         bsdf.inputs['Specular'].default_value = 0.0
-    elif version_check.ver_3_0_0:
-        bsdf.inputs['Specular'].default_value = 0.0
-    elif version_check.ver_3_5_0:
-        bsdf.inputs['Specular'].default_value = 0.0
-    elif version_check.ver_4_0_0:
-        bsdf.inputs['Specular IOR Level'].default_value = 0.0
-    elif version_check.ver_4_1_0:
-        bsdf.inputs['Specular IOR Level'].default_value = 0.0
     else:
-        bsdf.inputs['Specular'].default_value = 0.0
+        bsdf.inputs['Specular IOR Level'].default_value = 0.0
     
     kMatInfo.bMat.node_tree.links.new(moNode.inputs['Surface'], bsdf.outputs['BSDF'])
 
@@ -3196,7 +3159,13 @@ def T1ValidateModel(context, checkObj=None, animNLATracks=False):
             if (not action.use_fake_user):
                 continue
             #end if
-            if len(action.fcurves) == 0:
+            if version_check.COMPAT_FCURVES:
+                if len(action.fcurves) == 0:
+                    result["warnings"].append("Animation Action \"%s\", has no fcurves" % (action.name))
+                    continue
+            else:
+                channelbag = anim_utils.action_get_channelbag_for_slot(action, action.slots)
+                has_no_fcurves = channelbag is None or len(channelbag.fcurves) == 0
                 result["warnings"].append("Animation Action \"%s\", has no fcurves" % (action.name))
                 continue
             #end if
@@ -3205,14 +3174,25 @@ def T1ValidateModel(context, checkObj=None, animNLATracks=False):
             if frameEnd < frameStart + framesPerGameFrame:
                 continue
             isUsed = True
-            for fcurve in action.fcurves:
-                prop_path = fcurve.data_path.rpartition('.')[0]
-                try:
-                    obj.path_resolve(prop_path)
-                except ValueError:
-                    result["warnings"].append("Animation Action \"%s\", fcurve \"%s\" is not valid. This action will not be exported." % (action.name, fcurve.data_path))
-                    isUsed = False
-                    break
+            if version_check.COMPAT_FCURVES:
+                for fcurve in action.fcurves:
+                    prop_path = fcurve.data_path.rpartition('.')[0]
+                    try:
+                        obj.path_resolve(prop_path)
+                    except ValueError:
+                        result["warnings"].append("Animation Action \"%s\", fcurve \"%s\" is not valid. This action will not be exported." % (action.name, fcurve.data_path))
+                        isUsed = False
+                        break
+            else:
+                channelbag = anim_utils.action_get_channelbag_for_slot(action, action.slots)
+                for fcurve in channelbag.fcurves:
+                    prop_path = fcurve.data_path.rpartition('.')[0]
+                    try:
+                        obj.path_resolve(prop_path)
+                    except ValueError:
+                        result["warnings"].append("Animation Action \"%s\", fcurve \"%s\" is not valid. This action will not be exported." % (action.name, fcurve.data_path))
+                        isUsed = False
+                        break
                 #end try except
             #end for
             if isUsed:

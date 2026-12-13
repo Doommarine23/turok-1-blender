@@ -159,32 +159,12 @@ def create_mesh_object(rootObj, object, nodeID, objectID, fileNameNoExt, useMapM
         mesh.update(calc_edges=True)
 
         #set custom normals
-        if version_check.ver_2_8_0:
-            mesh.use_auto_smooth = True
-        elif version_check.ver_3_0_0:
-            mesh.use_auto_smooth = True
-        elif version_check.ver_3_5_0:
-            mesh.use_auto_smooth = True
-        elif version_check.ver_4_0_0:
-            mesh.use_auto_smooth = True
-        elif version_check.ver_4_1_0:
-            pass
-        else:
+        if version_check.COMPAT_AUTO_SMOOTH:
             mesh.use_auto_smooth = True
 
         mesh.normals_split_custom_set_from_vertices(object["normals"])
 
-        if version_check.ver_2_8_0:
-            mesh.calc_normals_split()
-        elif version_check.ver_3_0_0:
-            mesh.calc_normals_split()
-        elif version_check.ver_3_5_0:
-            mesh.calc_normals_split()
-        elif version_check.ver_4_0_0:
-            mesh.calc_normals_split()
-        elif version_check.ver_4_1_0:
-            pass
-        else:
+        if version_check.COMPAT_CALC_NORMALS_SPLIT:
             mesh.calc_normals_split()
 
         # for vert in mesh.vertices:

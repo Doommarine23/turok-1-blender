@@ -12,7 +12,6 @@
 import bpy
 import os
 import blf
-import bgl
 import gpu
 import bmesh
 import aud
@@ -25,21 +24,15 @@ from . import kex_utils
 from . import turok_object_panel
 from . import version_check
 
+if version_check.COMPAT_BGL: import bgl
+
 # imageShader = gpu.shader.from_builtin('2D_IMAGE')
 # drawImages = []
 
-if version_check.ver_2_8_0:
+if version_check.COMPAT_3D_UNIFORM_COLOR:
     eventLinesShader = gpu.shader.from_builtin('3D_UNIFORM_COLOR')
-elif version_check.ver_3_0_0:
-    eventLinesShader = gpu.shader.from_builtin('3D_UNIFORM_COLOR')
-elif version_check.ver_3_5_0:
-    eventLinesShader = gpu.shader.from_builtin('3D_UNIFORM_COLOR')
-elif version_check.ver_4_0_0:
-    eventLinesShader = gpu.shader.from_builtin('UNIFORM_COLOR')
-elif version_check.ver_4_1_0:
-    eventLinesShader = gpu.shader.from_builtin('UNIFORM_COLOR')
 else:
-    print("Not supported by Blender versions below 2.81.16.")
+    eventLinesShader = gpu.shader.from_builtin('UNIFORM_COLOR')
 
 
 
@@ -634,8 +627,12 @@ def draw_3d(self, context):
         return
     
     eventLinesShader.bind()
-    
-    bgl.glLineWidth(3)
+
+    if version_check.COMPAT_BGL:
+        bgl.glLineWidth(3)
+    else:
+        gpu.state.line_width_set(3)
+
     eventLinesShader.uniform_float("color", (0.0, 0.0, 0.0, 1.0))
     if eventLinesBatch is not None:
         eventLinesBatch.draw(eventLinesShader)
@@ -643,7 +640,12 @@ def draw_3d(self, context):
         targetLinesBatch.draw(eventLinesShader)
     if targetLines2Batch is not None:
         targetLines2Batch.draw(eventLinesShader)
-    bgl.glLineWidth(1)
+    
+    if version_check.COMPAT_BGL:
+        bgl.glLineWidth(1)
+    else:
+        gpu.state.line_width_set(1)
+    
     if eventLinesBatch is not None:
         eventLinesShader.uniform_float("color", (0.0, 1.0, 0.0, 1.0))
         eventLinesBatch.draw(eventLinesShader)
@@ -676,19 +678,10 @@ def draw_2d(self, context):
     blf.shadow_offset(font_id, 1, -1)
     blf.color(font_id, 1.0, 0.0, 1.0, 1.0)
 
-    if version_check.ver_2_8_0:
+    if version_check.COMPAT_FONT_SIZE:
         blf.size(font_id, 18, 72)
-    elif version_check.ver_3_0_0:
-        blf.size(font_id, 18, 72)
-    elif version_check.ver_3_5_0:
-        blf.size(font_id, 18, 72)
-    elif version_check.ver_4_0_0:
-        blf.size(font_id, 18)
-    elif version_check.ver_4_1_0:
-        blf.size(font_id, 18)
     else:
-        print("Not supported by Blender versions below 2.81.16.")
-
+        blf.size(font_id, 18)
 
     for msg in eventLinesText:
         pos = bpy_extras.view3d_utils.location_3d_to_region_2d(region, kex_utils.cachedRegion3D, msg[0])

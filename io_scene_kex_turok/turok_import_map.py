@@ -44,17 +44,7 @@ def create_sectors_obj(map):
         mesh.validate(clean_customdata=False)
         mesh.update(calc_edges=True)
 
-        if version_check.ver_2_8_0:
-            mesh.calc_normals()
-        elif version_check.ver_3_0_0:
-            mesh.calc_normals()
-        elif version_check.ver_3_5_0:
-            mesh.calc_normals()
-        elif version_check.ver_4_0_0:
-            pass
-        elif version_check.ver_4_1_0:
-            pass
-        else:
+        if version_check.COMPAT_CALC_NORMALS:
             mesh.calc_normals()
 
     #end if

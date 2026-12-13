@@ -210,18 +210,11 @@ class TUROK_OT_material_quicktex_import(bpy.types.Operator):
         bsdf = mat.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
         bsdf.location = [10, 300]
 
-        if version_check.ver_2_8_0:
+        if version_check.COMPAT_SPECULAR:
             bsdf.inputs['Specular'].default_value = 0.0
-        elif version_check.ver_3_0_0:
-            bsdf.inputs['Specular'].default_value = 0.0
-        elif version_check.ver_3_5_0:
-            bsdf.inputs['Specular'].default_value = 0.0
-        elif version_check.ver_4_0_0:
-            bsdf.inputs['Specular IOR Level'].default_value = 0.0
-        elif version_check.ver_4_1_0:
-            bsdf.inputs['Specular IOR Level'].default_value = 0.0
         else:
-            bsdf.inputs['Specular'].default_value = 0.0
+            bsdf.inputs['Specular IOR Level'].default_value = 0.0
+
 
         mat.node_tree.links.new(moNode.inputs['Surface'], bsdf.outputs['BSDF'])
         texShaderNode = mat.node_tree.nodes.new('ShaderNodeTexImage')
