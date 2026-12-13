@@ -347,9 +347,7 @@ def load(operator, context, filepath, global_matrix, bakeYawOffsets, stashAction
                 if version_check.COMPAT_FCURVES:
                     yawCurve = animAction.fcurves.new(data_path="t1.yawOffset")
                 else:
-                    channelbag = anim_utils.action_ensure_channelbag_for_slot(animAction, animData.action_slot)
-                    new_fcurve = channelbag.fcurves.new("t1.yawOffset")
-                    yawCurve = new_fcurve
+                    return #5.0.0 not supported right now
                 yawCurve.keyframe_points.add(count=usedFramesLength)
                 for i in range(usedFramesLength):
                     frameIndex = usedFrames[i]
@@ -401,18 +399,14 @@ def load(operator, context, filepath, global_matrix, bakeYawOffsets, stashAction
                     if version_check.COMPAT_FCURVES:
                         trans_curves.append(animAction.fcurves.new(poseBone.path_from_id("location"), index=j))
                     else:
-                        channelbag = anim_utils.action_ensure_channelbag_for_slot(animAction, animData.action_slot)
-                        new_fcurve = channelbag.fcurves.new("location", index=j, group_name="Name")
-                        trans_curves.append(new_fcurve)
+                        return #5.0.0 not supported right now
                     trans_curves[j].keyframe_points.add(count=len(usedLocFrames[j]))
                 rot_curves = []
                 for j in range(4):
                     if version_check.COMPAT_FCURVES:
                         rot_curves.append(animAction.fcurves.new(poseBone.path_from_id("rotation_quaternion"), index=j))
                     else:
-                        channelbag = anim_utils.action_ensure_channelbag_for_slot(animAction, animData.action_slot)
-                        new_fcurve = channelbag.fcurves.new("rotation_quaternion", index=j, group_name="Name")
-                        rot_curves.append(new_fcurve)
+                        return #5.0.0 not supported right now
                     rot_curves[j].keyframe_points.add(count=len(usedRotFrames[j]))
                 for channelIndex in range(3):
                     totalKeyFrameInserts += len(usedLocFrames[channelIndex])
