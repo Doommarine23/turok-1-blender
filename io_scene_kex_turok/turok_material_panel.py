@@ -161,6 +161,7 @@ class TUROK_OT_material_shader_list(bpy.types.Operator):
         mat = context.object.active_material
         mat = kex_utils.get_material_texset_index(mat, 0)
         mat.t1.shaderPath = self.enumprop
+        #update_material_rendering(mat, self.enumprop)
         
         return {'FINISHED'}
     #end func
@@ -169,6 +170,22 @@ class TUROK_OT_material_shader_list(bpy.types.Operator):
         context.window_manager.invoke_search_popup(self)
         
         return {'FINISHED'}
+
+    #Not finished. - DM23
+    #Need redesign that does NOT use match/case because Blender 2.83.9 does not support it.
+    # def update_material_rendering(chosen_material, material_shader):
+    #     if version_check.COMPAT_MATCHCASE:
+    #         match material_shader:
+    #             case 0: 
+    #                 print("world default")
+    #             case 1:
+    #                 print("spheremap")
+    #             case 2:
+    #                 print("spheremaoverlay")
+    #         return {'FINISHED'}
+    #     else:
+    #         pass
+
     #end func
 #end class
 

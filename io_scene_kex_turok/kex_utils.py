@@ -107,6 +107,7 @@ sectorDirty = False
 sectorErrorUpdateTime = 0.0
 cachedRegion3D = None
 MAT_TEXSET_SUFFIX = "__texset__"
+TUROK_NODEGROUP_REFLECTIVE = "Turok Spheremap"
 
 #bmesh Face Layers for sector data
 FL_DRAWORDER = None
@@ -904,7 +905,9 @@ def try_create_color_mats():
             mat.use_nodes = False
             mat.diffuse_color = sectorMatInfo[1]
             mat.use_backface_culling = True
-            mat.shadow_method = "NONE"
+            if version_check.COMPAT_SHADOW:
+                mat.shadow_method = "NONE"
+                
         #end if
     #end for
     for sectorMatInfo in T1_MATS_SECTORS:
@@ -918,7 +921,8 @@ def try_create_color_mats():
             else:
                 mat.use_backface_culling = True
             mat.blend_method = "BLEND"
-            mat.shadow_method = "NONE"
+            if version_check.COMPAT_SHADOW:
+                mat.shadow_method = "NONE"
             
             mat.node_tree.nodes.clear()
             moNode = mat.node_tree.nodes.new("ShaderNodeOutputMaterial")
@@ -940,6 +944,7 @@ def try_create_color_mats():
                     bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
                 else:
                     bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
+                    bsdf.inputs['Emission Strength'].default_value = 1.0
 
                 node_mixrgb = mat.node_tree.nodes.new("ShaderNodeMixRGB")
                 node_mixrgb.location = [-190, 300]
@@ -966,6 +971,7 @@ def try_create_color_mats():
                     bsdf.inputs['Emission'].default_value = sectorMatInfo[1]
                 else:
                     bsdf.inputs['Emission Color'].default_value = sectorMatInfo[1]
+                    bsdf.inputs['Emission Strength'].default_value = 1.0
 
             #end if
             

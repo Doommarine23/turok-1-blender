@@ -423,7 +423,8 @@ def load(operator, context, filepath, global_matrix, importType, importSectors, 
                                         bpy.ops.object.transform_apply(location = True, scale = False, rotation = True, properties = False)
                                     #end if
                                     for ob in context.view_layer.objects.selected:
-                                        ob.select_set(False)
+                                        if ob is not None: #Fixes error on Blender 4.4+
+                                            ob.select_set(False)
                                     context.view_layer.objects.active = None
                                 else:
                                     context.view_layer.objects.active = modelObj

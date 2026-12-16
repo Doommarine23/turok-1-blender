@@ -10,11 +10,21 @@ The initial upload of this git depot repository is derived from the latest at ti
 Major changes will be summarized here once they are completed.
 
 # Major Changes
-Now compatible with Blender versions 2.80 through 4.1.1+ (latest).
+
+## BUG FIXES:
+Previewing sounds now has a null check and will no longer eventually fail.
+
+## COMPATIBILITY:
+Now compatible with Blender versions 2.83.9 through 4.6.17 LTS.
+
+I have not tested every single sub-version. Let me know if you get any errors.
+
+It is only partially compatible with 5.0.0+. Import/Export of static meshes is fine. I need to figure out the animation fcurves for skeletal meshes and animations.
 
 This is achieved by running version checks and running specific API functions for specific Blender versions. I will attempt to keep it up to date with future versions as the API changes.
 
-All features should work across all versions, but possible future updates may contain updates incompatible with older Blender versions as the older API lacks certain features.
+The core plugin and features, e.g. import/export models, anims and map imports, should always stay compatible with old versions of Blender.
+But in the future, new features may be incompatible with new Blender versions.
 
 # Future Plans
 
