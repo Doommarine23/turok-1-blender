@@ -19,21 +19,21 @@ COMPAT_FONT_SIZE = v >= (2,8,0) and v < (4,0,0) # input for function changed
 
 COMPAT_SPECULAR = v >= (2,8,0) and v < (4,0,0) # naming convention change
 
-COMPAT_3D_UNIFORM_COLOR = v >= (2,8,0) and v <(3,5,0) # naming convention change
+COMPAT_3D_UNIFORM_COLOR = v >= (2,8,0) and v < (3,5,0) # naming convention change
 
-COMPAT_EMISSION = v >= (2,8,0) and v <(4,0,0) # naming convention change
+COMPAT_EMISSION = v >= (2,8,0) and v < (4,0,0) # naming convention change
 
-COMPAT_CALC_NORMALS = v >= (2,8,0) and v <(4,0,0) # removed
+COMPAT_CALC_NORMALS = v >= (2,8,0) and v < (4,0,0) # removed
 
-COMPAT_AUTO_SMOOTH = v >= (2,8,0) and v <(4,1,0) # removed
+COMPAT_AUTO_SMOOTH = v >= (2,8,0) and v < (4,1,0) # removed
 
-COMPAT_CALC_NORMALS_SPLIT = v >= (2,8,0) and v <(4,1,0) # removed
+COMPAT_CALC_NORMALS_SPLIT = v >= (2,8,0) and v < (4,1,0) # removed
 
-COMPAT_BGL = v >= (2,8,0) and v <(5,0,0) #bgl removed in favour of gpu
+COMPAT_BGL = v >= (2,8,0) and v < (5,0,0) #bgl removed in favour of gpu
 
-COMPAT_FCURVES = v >= (2,8,0) and v <(5,0,0) # 5.0 introduces fcurves and channelbags
+COMPAT_FCURVES = v >= (2,8,0) and v < (5,0,0) # 5.0 introduces fcurves and channelbags
 
-COMPAT_SHADOW = v < (4,2,0) # 4.2 got rid of this
+COMPAT_SHADOW = v >= (2,8,0) and v < (4,2,0) # 4.2 got rid of this
 
 # -----------------------------------------------------------------------------
 #
